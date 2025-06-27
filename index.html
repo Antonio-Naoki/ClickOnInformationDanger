@@ -86,6 +86,57 @@
             color: #757575;
             font-style: italic;
         }
+        
+        .error {
+            color: #d32f2f;
+            font-style: italic;
+        }
+        
+        .success {
+            color: #2e7d32;
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+                font-size: 14px;
+            }
+            
+            .info-container {
+                padding: 15px;
+            }
+            
+            .info-item {
+                padding: 8px;
+            }
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        
+        .status-loading {
+            background-color: #ff9800;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .status-success {
+            background-color: #4caf50;
+        }
+        
+        .status-error {
+            background-color: #f44336;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
     </style>
 </head>
 
@@ -180,43 +231,137 @@
         // Función para detectar el sistema operativo de manera más precisa
         function detectOS() {
             const userAgent = window.navigator.userAgent;
-            const platform = window.navigator.platform;
+            const platform = window.navigator.platform || '';
+            const userAgentData = navigator.userAgentData;
             
-            if (/Android/i.test(userAgent)) return 'Android';
-            if (/iPhone|iPad|iPod/i.test(userAgent)) return 'iOS';
-            if (/Win/i.test(platform)) return 'Windows';
-            if (/Mac/i.test(platform)) return 'MacOS';
-            if (/Linux/i.test(platform)) return 'Linux';
+            // Usar User-Agent Client Hints API si está disponible (más preciso)
+            if (userAgentData && userAgentData.platform) {
+                const platformName = userAgentData.platform.toLowerCase();
+                if (platformName.includes('windows')) return 'Windows';
+                if (platformName.includes('macos')) return 'macOS';
+                if (platformName.includes('linux')) return 'Linux';
+                if (platformName.includes('android')) return 'Android';
+            }
+            
+            // Detección mejorada basada en User Agent
+            if (/Windows NT 10/i.test(userAgent)) return 'Windows 10/11';
+            if (/Windows NT 6.3/i.test(userAgent)) return 'Windows 8.1';
+            if (/Windows NT 6.2/i.test(userAgent)) return 'Windows 8';
+            if (/Windows NT 6.1/i.test(userAgent)) return 'Windows 7';
+            if (/Windows/i.test(userAgent)) return 'Windows';
+            
+            if (/iPhone/i.test(userAgent)) return 'iOS (iPhone)';
+            if (/iPad/i.test(userAgent)) return 'iOS (iPad)';
+            if (/iPod/i.test(userAgent)) return 'iOS (iPod)';
+            
+            if (/Android/i.test(userAgent)) {
+                const match = userAgent.match(/Android ([0-9.]+)/);
+                return match ? `Android ${match[1]}` : 'Android';
+            }
+            
+            if (/Mac OS X/i.test(userAgent)) {
+                const match = userAgent.match(/Mac OS X ([0-9_]+)/);
+                if (match) {
+                    const version = match[1].replace(/_/g, '.');
+                    return `macOS ${version}`;
+                }
+                return 'macOS';
+            }
+            
             if (/CrOS/i.test(userAgent)) return 'Chrome OS';
-            if (/X11/i.test(platform)) return 'Unix';
+            if (/Linux/i.test(userAgent) || /X11/i.test(platform)) return 'Linux';
+            if (/FreeBSD/i.test(userAgent)) return 'FreeBSD';
             
-            return 'Desconocido';
+            return 'Sistema operativo desconocido';
         }
 
         // Función para detectar el navegador de manera más precisa
         function detectBrowser() {
             const userAgent = navigator.userAgent;
+            const userAgentData = navigator.userAgentData;
             
-            // Orden de detección es importante aquí
-            if (userAgent.includes('Opera') || userAgent.includes('OPR/')) return 'Opera';
-            if (userAgent.includes('Edg')) return 'Edge';
-            if (userAgent.includes('Chrome')) return 'Chrome';
-            if (userAgent.includes('Safari')) return 'Safari';
-            if (userAgent.includes('Firefox')) return 'Firefox';
-            if (userAgent.includes('MSIE') || userAgent.includes('Trident/')) return 'Internet Explorer';
+            // Usar User-Agent Client Hints API si está disponible
+            if (userAgentData && userAgentData.brands) {
+                for (const brand of userAgentData.brands) {
+                    if (brand.brand.includes('Opera')) return `Opera ${brand.version || ''}`;
+                    if (brand.brand.includes('Edge')) return `Edge ${brand.version || ''}`;
+                    if (brand.brand.includes('Chrome')) return `Chrome ${brand.version || ''}`;
+                }
+            }
             
-            return 'Desconocido';
+            // Detección mejorada basada en User Agent
+            // Orden específico es crucial para evitar falsos positivos
+            if (userAgent.includes('Opera') || userAgent.includes('OPR/')) {
+                const match = userAgent.match(/(?:Opera|OPR\/)([0-9.]+)/);
+                return match ? `Opera ${match[1]}` : 'Opera';
+            }
+            
+            if (userAgent.includes('Edg/')) {
+                const match = userAgent.match(/Edg\/([0-9.]+)/);
+                return match ? `Edge ${match[1]}` : 'Edge';
+            }
+            
+            if (userAgent.includes('Edge/')) {
+                const match = userAgent.match(/Edge\/([0-9.]+)/);
+                return match ? `Edge Legacy ${match[1]}` : 'Edge Legacy';
+            }
+            
+            if (userAgent.includes('Chrome/') && !userAgent.includes('Chromium')) {
+                const match = userAgent.match(/Chrome\/([0-9.]+)/);
+                return match ? `Chrome ${match[1]}` : 'Chrome';
+            }
+            
+            if (userAgent.includes('Firefox/')) {
+                const match = userAgent.match(/Firefox\/([0-9.]+)/);
+                return match ? `Firefox ${match[1]}` : 'Firefox';
+            }
+            
+            if (userAgent.includes('Safari/') && !userAgent.includes('Chrome')) {
+                const match = userAgent.match(/Version\/([0-9.]+).*Safari/);
+                return match ? `Safari ${match[1]}` : 'Safari';
+            }
+            
+            if (userAgent.includes('MSIE')) {
+                const match = userAgent.match(/MSIE ([0-9.]+)/);
+                return match ? `Internet Explorer ${match[1]}` : 'Internet Explorer';
+            }
+            
+            if (userAgent.includes('Trident/')) {
+                const match = userAgent.match(/rv:([0-9.]+)/);
+                return match ? `Internet Explorer ${match[1]}` : 'Internet Explorer 11';
+            }
+            
+            if (userAgent.includes('Samsung')) return 'Samsung Internet';
+            if (userAgent.includes('UCBrowser')) return 'UC Browser';
+            if (userAgent.includes('YaBrowser')) return 'Yandex Browser';
+            
+            return 'Navegador desconocido';
         }
 
         // Función para detectar tipo de dispositivo
         function detectDeviceType() {
             const userAgent = navigator.userAgent;
-            const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(userAgent);
-            const isTablet = /Tablet|iPad/i.test(userAgent);
             
-            if (isTablet) return 'Tablet';
-            if (isMobile) return 'Móvil';
-            return 'Computadora';
+            // Detección mejorada de dispositivos
+            if (/iPad/i.test(userAgent)) return 'iPad';
+            if (/iPhone/i.test(userAgent)) return 'iPhone';
+            if (/iPod/i.test(userAgent)) return 'iPod Touch';
+            if (/Android.*Tablet|Android.*Tab/i.test(userAgent)) return 'Tablet Android';
+            if (/Android/i.test(userAgent)) return 'Teléfono Android';
+            if (/Windows Phone/i.test(userAgent)) return 'Windows Phone';
+            if (/BlackBerry|BB10/i.test(userAgent)) return 'BlackBerry';
+            if (/webOS/i.test(userAgent)) return 'webOS';
+            if (/Kindle/i.test(userAgent)) return 'Kindle';
+            if (/CrOS/i.test(userAgent)) return 'Chromebook';
+            
+            // Fallback usando touch y screen size
+            const isTouchDevice = navigator.maxTouchPoints > 0 || 'ontouchstart' in window;
+            const isSmallScreen = screen.width <= 768 || screen.height <= 768;
+            
+            if (isTouchDevice && isSmallScreen) return 'Dispositivo móvil';
+            if (isTouchDevice) return 'Dispositivo táctil';
+            
+            return 'Computadora de escritorio';
         }
 
         // Función para detectar arquitectura de CPU
@@ -335,39 +480,80 @@
             }
         }
 
-        // Función para obtener la IP pública y ubicación
+        // Función para obtener la IP pública y ubicación con múltiples fallbacks
         async function fetchIPAndLocation() {
-            try {
-                // Primero intentamos con ipapi.co
-                const response = await fetch('https://ipapi.co/json/');
-                if (response.ok) {
-                    const data = await response.json();
+            const services = [
+                {
+                    url: 'https://ipapi.co/json/',
+                    parser: (data) => ({
+                        ip: data.ip,
+                        location: `${data.city || 'Desconocido'}, ${data.region || 'Desconocido'}, ${data.country_name || 'Desconocido'}`,
+                        isp: data.org || 'Desconocido'
+                    })
+                },
+                {
+                    url: 'https://api.ipgeolocation.io/ipgeo?apiKey=free',
+                    parser: (data) => ({
+                        ip: data.ip,
+                        location: `${data.city || 'Desconocido'}, ${data.state_prov || 'Desconocido'}, ${data.country_name || 'Desconocido'}`,
+                        isp: data.isp || 'Desconocido'
+                    })
+                },
+                {
+                    url: 'https://api.ipify.org?format=json',
+                    parser: (data) => ({
+                        ip: data.ip,
+                        location: null,
+                        isp: null
+                    })
+                }
+            ];
+            
+            for (const service of services) {
+                try {
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), 5000);
                     
-                    document.getElementById('ip').textContent = data.ip || 'No disponible';
-                    document.getElementById('location').textContent = 
-                        `${data.city || 'Desconocido'}, ${data.region || 'Desconocido'}, ${data.country_name || 'Desconocido'}`;
-                    document.getElementById('isp').textContent = data.org || 'Desconocido';
-                    
-                    // Eliminar clase de loading
-                    ['ip', 'location', 'isp'].forEach(id => {
-                        document.getElementById(id).classList.remove('loading');
+                    const response = await fetch(service.url, {
+                        signal: controller.signal,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
                     });
                     
-                    return;
+                    clearTimeout(timeoutId);
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        const parsed = service.parser(data);
+                        
+                        if (parsed.ip) {
+                            document.getElementById('ip').textContent = parsed.ip;
+                            document.getElementById('ip').classList.remove('loading');
+                        }
+                        
+                        if (parsed.location) {
+                            document.getElementById('location').textContent = parsed.location;
+                            document.getElementById('location').classList.remove('loading');
+                        }
+                        
+                        if (parsed.isp) {
+                            document.getElementById('isp').textContent = parsed.isp;
+                            document.getElementById('isp').classList.remove('loading');
+                        }
+                        
+                        return; // Éxito, salir del bucle
+                    }
+                } catch (error) {
+                    // Continuar con el siguiente servicio
+                    console.log(`Servicio ${service.url} falló:`, error.message);
                 }
-                
-                // Si falla, intentamos con otro servicio
-                const backupResponse = await fetch('https://api.ipify.org?format=json');
-                if (backupResponse.ok) {
-                    const backupData = await backupResponse.json();
-                    document.getElementById('ip').textContent = backupData.ip || 'No disponible';
-                    document.getElementById('ip').classList.remove('loading');
-                }
-            } catch (error) {
-                handleError('ip', 'No se pudo obtener (API limitada)');
-                handleError('location', 'No se pudo obtener (API limitada)');
-                handleError('isp', 'No se pudo obtener (API limitada)');
             }
+            
+            // Si todos los servicios fallan
+            handleError('ip', 'No se pudo obtener (Servicios no disponibles)');
+            handleError('location', 'No se pudo obtener (Servicios no disponibles)');
+            handleError('isp', 'No se pudo obtener (Servicios no disponibles)');
         }
 
         // Función para obtener información de WebGL
@@ -441,13 +627,18 @@
                 // Memoria del dispositivo
                 try {
                     if (navigator.deviceMemory) {
-                        document.getElementById('device-memory').textContent = `${navigator.deviceMemory} GB`;
+                        document.getElementById('device-memory').textContent = `${navigator.deviceMemory} GB (aproximado)`;
+                    } else if (performance.memory) {
+                        // Chrome específico - información más detallada pero menos precisa
+                        const totalMB = Math.round(performance.memory.totalJSHeapSize / 1024 / 1024);
+                        const usedMB = Math.round(performance.memory.usedJSHeapSize / 1024 / 1024);
+                        document.getElementById('device-memory').textContent = `JS Heap: ${usedMB}MB / ${totalMB}MB`;
                     } else {
-                        document.getElementById('device-memory').textContent = 'Desconocido';
+                        document.getElementById('device-memory').textContent = 'API no disponible en este navegador';
                     }
                     document.getElementById('device-memory').classList.remove('loading');
                 } catch (e) {
-                    handleError('device-memory');
+                    handleError('device-memory', 'Error al detectar memoria');
                 }
                 
                 // Información de conexión
@@ -468,11 +659,9 @@
                 
                 // Información de batería
                 try {
-                    const batteryInfo = await detectBatteryInfo();
-                    document.getElementById('battery').textContent = batteryInfo;
-                    document.getElementById('battery').classList.remove('loading');
+                    await detectBatteryInfo(); // Esta función ya maneja el elemento internamente
                 } catch (e) {
-                    handleError('battery');
+                    handleError('battery', 'Error al obtener información de batería');
                 }
                 
                 // Puntos táctiles
@@ -491,18 +680,195 @@
                 position => {
                     const locationElement = document.getElementById('location');
                     const currentText = locationElement.textContent;
-                    locationElement.textContent = `${currentText} | Precisa: ${position.coords.latitude.toFixed(4)}, ${position.coords.longitude.toFixed(4)}`;
+                    if (currentText.includes('Cargando')) {
+                        locationElement.textContent = `Coordenadas precisas: ${position.coords.latitude.toFixed(4)}, ${position.coords.longitude.toFixed(4)}`;
+                    } else {
+                        locationElement.textContent = `${currentText} | Precisa: ${position.coords.latitude.toFixed(4)}, ${position.coords.longitude.toFixed(4)}`;
+                    }
+                    
+                    if (position.coords.accuracy) {
+                        locationElement.textContent += ` (±${Math.round(position.coords.accuracy)}m)`;
+                    }
                 },
-                () => {
-                    // El usuario denegó el permiso o ocurrió un error
+                error => {
+                    // Manejar diferentes tipos de errores de geolocalización
+                    const locationElement = document.getElementById('location');
+                    let errorMessage = '';
+                    
+                    switch (error.code) {
+                        case error.PERMISSION_DENIED:
+                            errorMessage = 'Permisos de ubicación denegados';
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            errorMessage = 'Ubicación no disponible';
+                            break;
+                        case error.TIMEOUT:
+                            errorMessage = 'Tiempo de espera agotado';
+                            break;
+                        default:
+                            errorMessage = 'Error desconocido de geolocalización';
+                            break;
+                    }
+                    
+                    // Solo actualizar si aún está cargando
+                    if (locationElement.textContent.includes('Cargando')) {
+                        locationElement.textContent = errorMessage;
+                    }
                 },
                 {
                     enableHighAccuracy: true,
-                    timeout: 5000,
-                    maximumAge: 0
+                    timeout: 10000,
+                    maximumAge: 300000 // 5 minutos
                 }
             );
+        } else {
+            // Navegador no soporta geolocalización
+            const locationElement = document.getElementById('location');
+            if (locationElement.textContent.includes('Cargando')) {
+                locationElement.textContent = 'Geolocalización no soportada';
+            }
         }
+        
+        // Protección contra visualización del código fuente
+        (function() {
+            // Deshabilitar clic derecho
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                showWarningMessage();
+                return false;
+            });
+            
+            // Deshabilitar teclas de desarrollador
+            document.addEventListener('keydown', function(e) {
+                // F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+Shift+C
+                if (e.key === 'F12' || 
+                    (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
+                    (e.ctrlKey && e.key === 'U')) {
+                    e.preventDefault();
+                    showWarningMessage();
+                    return false;
+                }
+            });
+            
+            // Detectar DevTools abierto
+            let devtools = {open: false, orientation: null};
+            const threshold = 160;
+            
+            setInterval(function() {
+                if (window.outerHeight - window.innerHeight > threshold || 
+                    window.outerWidth - window.innerWidth > threshold) {
+                    if (!devtools.open) {
+                        devtools.open = true;
+                        showWarningMessage();
+                        // Redirigir a página de advertencia
+                        document.body.innerHTML = getWarningPage();
+                    }
+                }
+            }, 500);
+            
+            // Detectar si se está viendo el código fuente
+            if (window.location.href.includes('view-source:')) {
+                document.documentElement.innerHTML = getWarningPage();
+            }
+            
+            // Función para mostrar mensaje de advertencia
+            function showWarningMessage() {
+                alert('A donde vas compañerito 😂😂😂');
+            }
+            
+            // Función para obtener página de advertencia
+            function getWarningPage() {
+                return `
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <title>¡Pillado!</title>
+                        <style>
+                            body {
+                                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                                background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                                height: 100vh;
+                                margin: 0;
+                                color: white;
+                                text-align: center;
+                            }
+                            .warning-container {
+                                background: rgba(0,0,0,0.8);
+                                padding: 40px;
+                                border-radius: 20px;
+                                box-shadow: 0 0 50px rgba(0,0,0,0.5);
+                                animation: shake 0.5s infinite;
+                            }
+                            h1 {
+                                font-size: 3em;
+                                margin: 0;
+                                text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+                            }
+                            p {
+                                font-size: 1.5em;
+                                margin: 20px 0;
+                            }
+                            @keyframes shake {
+                                0%, 100% { transform: translateX(0); }
+                                25% { transform: translateX(-5px); }
+                                75% { transform: translateX(5px); }
+                            }
+                            .emoji {
+                                font-size: 4em;
+                                animation: bounce 1s infinite;
+                            }
+                            @keyframes bounce {
+                                0%, 100% { transform: translateY(0); }
+                                50% { transform: translateY(-20px); }
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="warning-container">
+                            <div class="emoji">👮‍♂️</div>
+                            <h1>A donde vas compañerito 😂😂😂</h1>
+                            <p>¡Intento de inspección detectado!</p>
+                            <p>No seas curioso 🕵️‍♂️</p>
+                            <button onclick="window.close()" style="
+                                background: #ff4757;
+                                color: white;
+                                border: none;
+                                padding: 15px 30px;
+                                font-size: 1.2em;
+                                border-radius: 10px;
+                                cursor: pointer;
+                                margin-top: 20px;
+                            ">Cerrar</button>
+                        </div>
+                    </body>
+                    </html>
+                `;
+            }
+            
+            // Protección adicional - ofuscar el código
+            Object.defineProperty(document, 'documentElement', {
+                get: function() {
+                    showWarningMessage();
+                    return null;
+                }
+            });
+            
+            // Limpiar console
+            console.clear();
+            console.log('%cA donde vas compañerito 😂😂😂', 'color: red; font-size: 50px; font-weight: bold;');
+            console.log('%c¡No seas curioso! 🕵️‍♂️', 'color: orange; font-size: 20px;');
+            
+            // Sobreescribir console para mostrar mensaje
+            const originalLog = console.log;
+            console.log = function() {
+                originalLog('%cA donde vas compañerito 😂😂😂', 'color: red; font-size: 20px;');
+            };
+            
+        })();
+        
     </script>
 </body>
 
