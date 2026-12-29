@@ -23,36 +23,48 @@ Una página web interactiva que demuestra las **técnicas de fingerprinting** y 
 
 ## 🚀 Características Principales
 
+La interfaz presenta **28 tarjetas de información**: 18 datos básicos y de red, y 10 detalles técnicos que se cargan al expandir la sección avanzada.
+
+### 🎨 Interfaz y Experiencia
+- 🌙 **Diseño oscuro** con degradados morados y acentos turquesa, rosa y lavanda
+- 🛡️ **Panel visual de huella digital** con escudo e indicadores de detección
+- 📱 **Diseño responsive** con dos columnas en escritorio y una en móvil
+- ⚡ **Carga técnica bajo demanda**, una sola vez y en paralelo
+- 🔄 **Actualización automática** de pantalla, orientación, hora y estado de red
+
 ### 📊 Información Básica
-- ✅ **Sistema Operativo** detallado (Windows, macOS, Linux, Android, iOS)
-- 🌐 **Navegador** y versión específica
-- 📱 **Tipo de dispositivo** (móvil, tablet, desktop)
-- 🖥️ **Resolución de pantalla** completa y visible
+- ✅ **Sistema operativo** detallado, incluyendo Windows 10/11, macOS, Linux, Android, iOS e iPadOS
+- 🌐 **Navegador y versión completa** mediante User-Agent Client Hints cuando está disponible
+- 📱 **Tipo, plataforma y modelo del dispositivo**, según la información expuesta por el navegador
+- 🖥️ **Resolución y área visible**, densidad de píxeles, orientación y profundidad de color
 - 🌍 **Idiomas** configurados en el navegador
-- 🕐 **Zona horaria** del dispositivo
+- 🕐 **Zona horaria con desplazamiento UTC** y fecha/hora local actualizada
 - 🍪 **Estado de cookies**
 
 ### 🌐 Información de Red
 - 🔍 **Dirección IP pública**
-- 📍 **Geolocalización** aproximada y precisa (con permisos)
+- 📍 **Ubicación aproximada por IP** y ubicación precisa independiente, solicitada al abrir los detalles técnicos
 - 📡 **Proveedor de Internet (ISP)**
-- 📶 **Información de conexión** (velocidad, latencia)
+- 📶 **Calidad estimada de conexión**, descarga, latencia y ahorro de datos
+- 🟢 **Estado en línea/sin conexión** actualizado en tiempo real
+- 🔄 **Tres servicios de respaldo** que complementan respuestas parciales y aplican tiempos máximos de espera
 
 ### 🔧 Detalles Técnicos Avanzados
-- 🖥️ **Arquitectura de CPU** (32/64-bit)
-- ⚡ **Número de núcleos** del procesador
-- 💾 **Información de memoria** disponible
-- 🎮 **GPU/WebGL Renderer** detectado
-- 🔋 **Estado de batería** (nivel, carga)
-- 👆 **Puntos táctiles** disponibles
-- 📱 **Información de dispositivo móvil**
+- 🖥️ **Arquitectura y bits de CPU**
+- ⚡ **Número de núcleos lógicos**
+- 💾 **Memoria aproximada del dispositivo** o memoria JavaScript, según disponibilidad
+- 🎮 **GPU/WebGL Renderer y proveedor gráfico**
+- 🔋 **Estado de batería** con actualizaciones de nivel y carga
+- 👆 **Puntos táctiles simultáneos**
+- 💽 **Uso y cuota estimada de almacenamiento del sitio**
+- 📌 **Coordenadas precisas y margen de error**, únicamente con permiso del usuario
 
-### 🛡️ Características de Seguridad
+### 🛡️ Seguridad y Manejo de Errores
 - ⚠️ **Advertencias educativas** integradas
-- 🔒 **Protección anti-inspección** (con mensajes humorísticos)
-- 📱 **Diseño responsive** para todos los dispositivos
-- ⏱️ **Carga asíncrona** de información
-- 🔄 **Múltiples servicios de respaldo** para APIs
+- 🔒 **Protección anti-inspección** con mensajes humorísticos
+- ⏱️ **Timeouts** en las solicitudes externas
+- 🧩 **Fallbacks parciales y totales** para evitar campos cargando indefinidamente
+- 🔎 **Identificación clara** de APIs o datos no disponibles en cada navegador
 
 ## 🖼️ Demostración en Vivo
 **🌐 [Ver Demo](https://clickoninformationdanger.netlify.app)**
@@ -68,24 +80,27 @@ Una página web interactiva que demuestra las **técnicas de fingerprinting** y 
   - Geolocation API
   - Battery Status API
   - Network Information API
-  - User Agent Client Hints
+  - User-Agent Client Hints
   - WebGL API
   - Performance API
+  - Storage Manager API
+  - Screen Orientation API
+  - Navigator Online/Offline Events
 
 ### 🔌 APIs Externas
-- **[ipapi.co](https://ipapi.co/)** - Información de IP y geolocalización
-- **[ipgeolocation.io](https://ipgeolocation.io/)** - Servicio de respaldo
-- **[ipify.org](https://api.ipify.org/)** - Detección de IP alternativa
+- **[ipapi.co](https://ipapi.co/)** - Fuente principal de IP, ubicación aproximada e ISP
+- **[ipwho.is](https://ipwho.is/)** - Respaldo para completar IP, ubicación o proveedor
+- **[ipify.org](https://api.ipify.org/)** - Respaldo adicional para la dirección IP
 
 ## 📥 Instalación y Uso
 
 ### 🔽 Descarga
 ```bash
 # Clonar el repositorio
-git clone https://github.com/tu-usuario/datos-al-dar-click.git
+git clone https://github.com/Antonio-Naoki/ClickOnInformationDanger.git
 
 # Navegar al directorio
-cd datos-al-dar-click
+cd ClickOnInformationDanger
 ```
 
 ### 🚀 Ejecución Local
@@ -112,13 +127,11 @@ Navega a `http://localhost:8000` en tu navegador
 ## 📱 Compatibilidad
 
 ### ✅ Navegadores Soportados
-- **Chrome/Chromium** 60+ (Recomendado)
-- **Firefox** 55+
-- **Safari** 11+
-- **Edge** 79+
-- **Opera** 47+
-- **Samsung Internet** 8+
-- **UC Browser** (Funcionalidad limitada)
+- **Chrome/Chromium y Edge** en versiones actuales, con acceso a la mayoría de las APIs
+- **Firefox y Safari** en versiones actuales, con disponibilidad variable para batería, red y Client Hints
+- **Opera y Samsung Internet** en versiones actuales
+
+La página muestra un mensaje descriptivo cuando una API no está disponible. La ubicación precisa requiere permiso del usuario y puede requerir un contexto seguro HTTPS.
 
 ### 📱 Dispositivos Compatibles
 - 💻 **Desktop/Laptop** (Windows, macOS, Linux)
@@ -130,13 +143,13 @@ Navega a `http://localhost:8000` en tu navegador
 | Característica | Chrome | Firefox | Safari | Edge |
 |---|---|---|---|---|
 | Información básica | ✅ | ✅ | ✅ | ✅ |
-| Geolocalización | ✅ | ✅ | ✅ | ✅ |
-| Battery API | ❌* | ✅ | ❌ | ❌ |
-| Network Info | ✅ | ❌ | ❌ | ✅ |
-| Device Memory | ✅ | ❌ | ❌ | ✅ |
+| Geolocalización con permiso | ✅ | ✅ | ✅ | ✅ |
+| Battery Status API | ✅ | ❌ | ❌ | ✅ |
+| Network Information API | ✅ | ❌ | ❌ | ✅ |
+| Device Memory API | ✅ | ❌ | ❌ | ✅ |
+| User-Agent Client Hints | ✅ | ❌ | ❌ | ✅ |
 | WebGL Info | ✅ | ✅ | ✅ | ✅ |
-
-*_Removido por razones de privacidad en versiones recientes_
+| Storage Manager API | ✅ | ✅ | ✅ | ✅ |
 
 ## 🔒 Privacidad y Seguridad
 
@@ -148,11 +161,11 @@ Navega a `http://localhost:8000` en tu navegador
 - ✅ **Solo fines educativos**
 
 ### 🔐 Medidas de Seguridad Implementadas
-- **Validación de entrada** para prevenir inyecciones
-- **Timeouts** en todas las llamadas a APIs
-- **Manejo de errores** robusto
-- **Fallbacks** para APIs no disponibles
-- **Protección anti-inspección** (educativa, no maliciosa)
+- **Inserción de valores con `textContent`** para evitar interpretar contenido externo como HTML
+- **Timeouts de 4,5 segundos** en cada servicio de IP y de 10 segundos en geolocalización
+- **Manejo de errores** para APIs ausentes, permisos denegados y respuestas incompletas
+- **Fallbacks** que conservan los datos válidos y completan los campos pendientes
+- **Protección anti-inspección** educativa, con mensajes humorísticos
 
 ### ⚠️ Advertencias Importantes
 > **🚨 USO EDUCATIVO ÚNICAMENTE**  
@@ -174,7 +187,7 @@ Navega a `http://localhost:8000` en tu navegador
 5. **Abre** un Pull Request
 
 ### 🐛 Reportar Bugs
-- Usa las [Issues de GitHub](https://github.com/tu-usuario/datos-al-dar-click/issues)
+- Usa las [Issues de GitHub](https://github.com/Antonio-Naoki/ClickOnInformationDanger/issues)
 - Incluye información del navegador y dispositivo
 - Describe los pasos para reproducir el problema
 
@@ -230,7 +243,7 @@ copies or substantial portions of the Software.
   <h3>⚠️ Recuerda: Con gran poder viene gran responsabilidad ⚠️</h3>
   <p>Usa este conocimiento para protegerte y educar a otros, no para dañar.</p>
   
-  **🔗 [Ver Demo](https://clickoninformationdanger.netlify.app) | 📊 [Reportar Bug](https://github.com/tu-usuario/datos-al-dar-click/issues) | 💡 [Sugerir Mejora](https://github.com/tu-usuario/datos-al-dar-click/issues/new)**
+  **🔗 [Ver Demo](https://clickoninformationdanger.netlify.app) | 📊 [Reportar Bug](https://github.com/Antonio-Naoki/ClickOnInformationDanger/issues) | 💡 [Sugerir Mejora](https://github.com/Antonio-Naoki/ClickOnInformationDanger/issues/new)**
 </div>
 
 ---
