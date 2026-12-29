@@ -4,78 +4,524 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>¡Así de Fácil!</title>
+    <title>Click On Information Danger | Tu huella digital</title>
     <style>
+        :root {
+            color-scheme: dark;
+            --background: #08070f;
+            --surface: #100d1b;
+            --surface-raised: #161122;
+            --surface-soft: #1b1429;
+            --border: rgba(190, 165, 255, 0.14);
+            --text: #f5f1fb;
+            --muted: #aaa1b9;
+            --purple: #b39afc;
+            --pink: #ff9eae;
+            --teal: #62e6c1;
+            --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #f0f0f0;
-            color: #333;
-        }
-
-        header {
-            background-color: #ff5722;
-            color: white;
-            padding: 20px;
-            border-radius: 8px;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .warning {
-            background-color: #ffeb3b;
-            padding: 15px;
-            border-left: 5px solid #ffc107;
-            margin-bottom: 20px;
-            color: #333;
-        }
-
-        .info-container {
-            background-color: white;
-            padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        h1 {
+            min-height: 100vh;
             margin: 0;
-            font-size: 28px;
-        }
-
-        h2 {
-            color: #d32f2f;
-            border-bottom: 2px solid #e0e0e0;
-            padding-bottom: 10px;
-        }
-
-        .info-item {
-            margin-bottom: 10px;
-            padding: 10px;
-            background-color: #f9f9f9;
-            border-radius: 4px;
-        }
-
-        .info-label {
-            font-weight: bold;
-            color: #2196f3;
+            background:
+                radial-gradient(circle at 82% 8%, rgba(116, 52, 139, 0.2), transparent 28rem),
+                radial-gradient(circle at 8% 34%, rgba(66, 38, 112, 0.16), transparent 30rem),
+                var(--background);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
         }
 
         button {
-            background-color: #4caf50;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-            margin-top: 20px;
-            transition: background-color 0.3s;
+            font: inherit;
         }
 
-        button:hover {
-            background-color: #388e3c;
+        .page-shell {
+            width: min(1120px, calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        .site-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 92px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text);
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            line-height: 1.35;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            border: 1px solid rgba(98, 230, 193, 0.28);
+            border-radius: 11px;
+            background: rgba(98, 230, 193, 0.06);
+            color: var(--teal);
+        }
+
+        .brand-mark svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .brand-name {
+            color: var(--text);
+        }
+
+        .brand-name span {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(360px, 0.9fr);
+            gap: clamp(44px, 7vw, 88px);
+            align-items: center;
+            padding: 72px 0 82px;
+        }
+
+        .eyebrow,
+        .section-kicker {
+            margin: 0 0 16px;
+            color: var(--teal);
+            font-family: var(--mono);
+            font-size: 11px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2,
+        p {
+            margin-top: 0;
+        }
+
+        h1 {
+            max-width: 600px;
+            margin-bottom: 22px;
+            font-size: clamp(38px, 5vw, 62px);
+            font-weight: 650;
+            letter-spacing: -0.045em;
+            line-height: 1.08;
+        }
+
+        h1 span {
+            background: linear-gradient(100deg, var(--pink), var(--purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-description {
+            max-width: 520px;
+            margin-bottom: 28px;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .warning {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            max-width: 520px;
+            margin: 0;
+            padding: 15px 17px;
+            border: 1px solid rgba(179, 154, 252, 0.15);
+            border-radius: 10px;
+            background: rgba(179, 154, 252, 0.055);
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .warning svg {
+            flex: 0 0 auto;
+            width: 18px;
+            margin-top: 1px;
+            color: var(--purple);
+        }
+
+        .warning strong {
+            color: #d8cdf0;
+            font-weight: 600;
+        }
+
+        .warning p {
+            margin: 0;
+        }
+
+        .hero-visual {
+            position: relative;
+            isolation: isolate;
+            padding: 30px 0;
+        }
+
+        .hero-visual::before {
+            position: absolute;
+            z-index: -2;
+            inset: -30px -60px -30px -34px;
+            border-radius: 0 100px 0 70px;
+            background:
+                radial-gradient(circle at 76% 20%, rgba(171, 68, 151, 0.24), transparent 45%),
+                linear-gradient(145deg, rgba(57, 29, 75, 0.38), rgba(22, 14, 35, 0.15));
+            content: '';
+        }
+
+        .hero-visual::after {
+            position: absolute;
+            z-index: -1;
+            inset: 16% 12%;
+            border-radius: 50%;
+            background: rgba(157, 94, 205, 0.18);
+            filter: blur(54px);
+            content: '';
+        }
+
+        .browser-card {
+            overflow: hidden;
+            width: 100%;
+            max-width: 430px;
+            margin: 0 auto;
+            border: 1px solid rgba(185, 152, 224, 0.2);
+            border-radius: 16px;
+            background: rgba(13, 10, 24, 0.94);
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45), 0 0 50px rgba(107, 54, 139, 0.1);
+        }
+
+        .browser-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            height: 48px;
+            padding: 0 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+            background: rgba(255, 255, 255, 0.015);
+        }
+
+        .browser-dots {
+            display: flex;
+            gap: 7px;
+        }
+
+        .browser-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--pink);
+            box-shadow: 0 0 8px rgba(255, 158, 174, 0.25);
+        }
+
+        .browser-dots span:nth-child(2) {
+            background: #e7c66d;
+            box-shadow: 0 0 8px rgba(231, 198, 109, 0.25);
+        }
+
+        .browser-dots span:nth-child(3) {
+            background: var(--teal);
+            box-shadow: 0 0 8px rgba(98, 230, 193, 0.25);
+        }
+
+        .secure-connection {
+            display: flex;
+            flex: 1;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            max-width: 205px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.045);
+            color: #a8a0b4;
+            font-family: var(--mono);
+            font-size: 9px;
+        }
+
+        .secure-connection::before {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--teal);
+            content: '';
+        }
+
+        .scanner {
+            position: relative;
+            height: 305px;
+            overflow: hidden;
+            background: radial-gradient(circle at center, rgba(106, 60, 135, 0.09), transparent 58%);
+        }
+
+        .shield-graphic {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 270px;
+            height: 270px;
+            transform: translate(-50%, -50%);
+        }
+
+        .radar-ring {
+            fill: none;
+            stroke: rgba(179, 154, 252, 0.1);
+            stroke-width: 1;
+        }
+
+        .radar-ring:nth-of-type(2) {
+            stroke: rgba(179, 154, 252, 0.16);
+        }
+
+        .shield-outline {
+            fill: rgba(147, 95, 179, 0.025);
+            stroke: url(#shield-gradient);
+            stroke-width: 2;
+            stroke-linejoin: round;
+        }
+
+        .shield-inner {
+            fill: none;
+            stroke: #dfd1f3;
+            stroke-width: 1.6;
+            stroke-linejoin: round;
+        }
+
+        .target-ring {
+            fill: none;
+            stroke: rgba(255, 158, 174, 0.38);
+            stroke-width: 1;
+        }
+
+        .target-dot {
+            fill: var(--pink);
+            filter: drop-shadow(0 0 7px var(--pink));
+        }
+
+        .scanner-accent {
+            fill: none;
+            stroke: var(--teal);
+            stroke-linecap: round;
+            stroke-width: 2;
+        }
+
+        .scan-label {
+            position: absolute;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 12px;
+            border: 1px solid rgba(98, 230, 193, 0.18);
+            border-radius: 7px;
+            background: #0c1519;
+            box-shadow: 0 0 18px rgba(98, 230, 193, 0.04);
+            color: #8ff0d4;
+            font-family: var(--mono);
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .scan-label::before {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow: 0 0 8px currentColor;
+            content: '';
+        }
+
+        .scan-label--ip {
+            top: 31px;
+            left: 18px;
+        }
+
+        .scan-label--device {
+            top: 31px;
+            right: 18px;
+        }
+
+        .scan-label--location {
+            bottom: 30px;
+            left: 25px;
+        }
+
+        .scan-label--browser {
+            right: 25px;
+            bottom: 30px;
+        }
+
+        .scan-label--device,
+        .scan-label--location,
+        .scan-label--browser {
+            border-color: rgba(255, 158, 174, 0.16);
+            background: #19101d;
+            color: #e8a3b9;
+            box-shadow: 0 0 18px rgba(255, 158, 174, 0.035);
+        }
+
+        .detection-status {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin: 0 12px 12px;
+            padding: 12px 14px;
+            border: 1px solid rgba(98, 230, 193, 0.14);
+            border-radius: 9px;
+            background: #080d11;
+            color: #baf5e2;
+            font-family: var(--mono);
+            font-size: 10px;
+            letter-spacing: 0.08em;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--teal);
+            box-shadow: 0 0 12px rgba(98, 230, 193, 0.7);
+        }
+
+        .detection-status svg {
+            width: 18px;
+            margin-left: auto;
+            color: var(--teal);
+        }
+
+        .info-container {
+            margin-bottom: 56px;
+            padding: clamp(24px, 4vw, 42px);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: linear-gradient(145deg, rgba(22, 17, 34, 0.92), rgba(13, 11, 23, 0.94));
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-kicker {
+            margin-bottom: 8px;
+            color: var(--purple);
+        }
+
+        h2 {
+            margin: 0;
+            color: var(--text);
+            font-size: clamp(22px, 3vw, 30px);
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            line-height: 1.25;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .info-item {
+            min-width: 0;
+            padding: 17px 18px;
+            border: 1px solid rgba(179, 154, 252, 0.09);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.022);
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .info-item:hover {
+            border-color: rgba(179, 154, 252, 0.22);
+            background: rgba(179, 154, 252, 0.045);
+        }
+
+        .info-label {
+            display: block;
+            margin-bottom: 6px;
+            color: #b8a6d7;
+            font-family: var(--mono);
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+        }
+
+        .info-item > span:last-child {
+            display: block;
+            overflow-wrap: anywhere;
+            color: #eee8f6;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        #user-agent {
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 11px;
+        }
+
+        #show-more {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin-top: 22px;
+            padding: 13px 20px;
+            border: 1px solid rgba(98, 230, 193, 0.26);
+            border-radius: 9px;
+            background: rgba(98, 230, 193, 0.07);
+            color: var(--teal);
+            cursor: pointer;
+            font-family: var(--mono);
+            font-size: 11px;
+            letter-spacing: 0.04em;
+            transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+        }
+
+        #show-more:hover {
+            border-color: rgba(98, 230, 193, 0.5);
+            background: rgba(98, 230, 193, 0.12);
+            transform: translateY(-1px);
+        }
+
+        #show-more:focus-visible {
+            outline: 2px solid var(--teal);
+            outline-offset: 3px;
+        }
+
+        #more-info {
+            margin-top: 12px;
         }
 
         .hidden {
@@ -83,652 +529,881 @@
         }
 
         .loading {
-            color: #757575;
-            font-style: italic;
-        }
-        
-        .error {
-            color: #d32f2f;
-            font-style: italic;
-        }
-        
-        .success {
-            color: #2e7d32;
-        }
-        
-        @media (max-width: 600px) {
-            body {
-                padding: 10px;
-                font-size: 14px;
-            }
-            
-            .info-container {
-                padding: 15px;
-            }
-            
-            .info-item {
-                padding: 8px;
-            }
-        }
-        
-        .status-indicator {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            margin-right: 5px;
-        }
-        
-        .status-loading {
-            background-color: #ff9800;
+            color: #8e839f;
+            font-style: normal;
             animation: pulse 1.5s infinite;
         }
-        
+
+        .error {
+            color: var(--pink);
+        }
+
+        .success {
+            color: var(--teal);
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            margin-right: 6px;
+            border-radius: 50%;
+        }
+
+        .status-loading {
+            background: #e7c66d;
+            animation: pulse 1.5s infinite;
+        }
+
         .status-success {
-            background-color: #4caf50;
+            background: var(--teal);
         }
-        
+
         .status-error {
-            background-color: #f44336;
+            background: var(--pink);
         }
-        
+
+        .site-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 0 0 34px;
+            color: #766d84;
+            font-family: var(--mono);
+            font-size: 10px;
+        }
+
+        .site-footer p {
+            margin: 0;
+        }
+
         @keyframes pulse {
-            0% { opacity: 1; }
-            50% { opacity: 0.5; }
-            100% { opacity: 1; }
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.45; }
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 36px;
+                padding-top: 54px;
+            }
+
+            .hero-copy {
+                max-width: 650px;
+            }
+
+            .hero-visual {
+                width: min(100%, 470px);
+                margin: 0 auto;
+            }
+
+            .hero-visual::before {
+                inset: -20px -40px;
+                border-radius: 60px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page-shell {
+                width: min(100% - 28px, 1120px);
+            }
+
+            .site-header {
+                min-height: 78px;
+            }
+
+            .brand {
+                font-size: 10px;
+            }
+
+            .brand-name span {
+                font-size: 8px;
+            }
+
+            .brand-mark {
+                width: 34px;
+                height: 34px;
+            }
+
+            .hero {
+                gap: 20px;
+                padding: 42px 0 48px;
+            }
+
+            h1 {
+                font-size: clamp(36px, 11vw, 48px);
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            .hero-visual {
+                padding: 24px 0;
+            }
+
+            .browser-card {
+                border-radius: 13px;
+            }
+
+            .browser-toolbar {
+                height: 43px;
+                padding: 0 13px;
+            }
+
+            .scanner {
+                height: 275px;
+            }
+
+            .shield-graphic {
+                width: 245px;
+                height: 245px;
+            }
+
+            .scan-label {
+                padding: 6px 9px;
+                font-size: 8px;
+            }
+
+            .scan-label--ip,
+            .scan-label--device {
+                top: 24px;
+            }
+
+            .scan-label--ip {
+                left: 12px;
+            }
+
+            .scan-label--device {
+                right: 12px;
+            }
+
+            .scan-label--location {
+                left: 15px;
+            }
+
+            .scan-label--browser {
+                right: 15px;
+            }
+
+            .detection-status {
+                font-size: 8px;
+            }
+
+            .section-heading {
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .site-footer {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
 
 
 <body>
-    <header>
-        <h1>¡Felicidades! Eres nuestro visitante número que importa</h1>
-        <p>Eres uno más en el sistema.</p>
-    </header>
+    <div class="page-shell">
+        <header class="site-header">
+            <a class="brand" href="#" aria-label="Click On Information Danger, inicio">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z" />
+                        <path d="m12 8 4 4-4 4-4-4 4-4Z" />
+                        <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
+                    </svg>
+                </span>
+                <span class="brand-name">Click On<span>Information Danger</span></span>
+            </a>
+        </header>
 
-    <div class="warning">
-        <p><strong>⚠ ADVERTENCIA:</strong> Esta es una demostración educativa. En una situación real, esta información
-            podría ser utilizada para ataques de ciberseguridad.</p>
-    </div>
+        <main>
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="hero-copy">
+                    <p class="eyebrow">Privacidad digital · Análisis en tiempo real</p>
+                    <h1 id="hero-title">Tu dispositivo deja una <span>huella digital.</span></h1>
+                    <p class="hero-description">Descubre cuánta información puede obtener una página web sobre tu
+                        navegador, tu dispositivo y tu conexión con solo visitarla.</p>
+                    <div class="warning">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                            <path d="M12 3 2.8 20h18.4L12 3Z" stroke-linejoin="round" />
+                            <path d="M12 9v5m0 3v.1" stroke-linecap="round" />
+                        </svg>
+                        <p><strong>Demostración educativa:</strong> en una situación real, esta información podría
+                            utilizarse para rastreo y ataques de ciberseguridad.</p>
+                    </div>
+                </div>
 
-    <div class="info-container">
-        <h2>Información recopilada de tu dispositivo:</h2>
-        <div id="device-info">
-            <div class="info-item">
-                <span class="info-label">Dirección IP Pública:</span> <span id="ip" class="loading">Detectando...</span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">User Agent:</span> <span id="user-agent"></span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Sistema Operativo:</span> <span id="os" class="loading">Detectando...</span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Navegador:</span> <span id="browser" class="loading">Detectando...</span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Resolución de pantalla:</span> <span id="screen-res"></span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Tipo de Dispositivo:</span> <span id="device-type" class="loading">Detectando...</span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Idiomas del navegador:</span> <span id="languages"></span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Zona horaria:</span> <span id="timezone"></span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Cookies habilitadas:</span> <span id="cookies"></span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Ubicación aproximada:</span> <span id="location" class="loading">Cargando...</span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Proveedor de Internet (ISP):</span> <span id="isp" class="loading">Cargando...</span>
-            </div>
-        </div>
+                <div class="hero-visual" role="img" aria-label="Panel de seguridad que detecta la huella digital del dispositivo">
+                    <div class="browser-card">
+                        <div class="browser-toolbar">
+                            <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <div class="secure-connection">conexión segura</div>
+                        </div>
+                        <div class="scanner">
+                            <span class="scan-label scan-label--ip">IP visible</span>
+                            <span class="scan-label scan-label--device">Dispositivo</span>
+                            <svg class="shield-graphic" viewBox="0 0 270 270" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="shield-gradient" x1="78" y1="100" x2="192" y2="150" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#ff9eae" />
+                                        <stop offset="0.52" stop-color="#c3a3ed" />
+                                        <stop offset="1" stop-color="#9b8dde" />
+                                    </linearGradient>
+                                </defs>
+                                <circle class="radar-ring" cx="135" cy="135" r="101" />
+                                <circle class="radar-ring" cx="135" cy="135" r="83" />
+                                <path class="shield-outline" d="M135 43 193 64v47c0 45-23 80-58 98-35-18-58-53-58-98V64l58-21Z" />
+                                <path class="shield-inner" d="m135 105 24 25-24 25-24-25 24-25Z" />
+                                <circle class="target-ring" cx="135" cy="130" r="17" />
+                                <circle class="target-dot" cx="135" cy="130" r="5" />
+                                <path class="scanner-accent" d="M98 38h-9m82 0h9M57 109V97m0 76v-12M213 109V97m0 76v-12M98 231h-9m82 0h9" />
+                            </svg>
+                            <span class="scan-label scan-label--location">Ubicación</span>
+                            <span class="scan-label scan-label--browser">Navegador</span>
+                        </div>
+                        <div class="detection-status">
+                            <span class="status-dot"></span>
+                            <span>HUELLA DIGITAL DETECTADA</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-        <button id="show-more">Mostrar más detalles técnicos</button>
+            <section class="info-container" aria-labelledby="info-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-kicker">Datos visibles para esta página</p>
+                        <h2 id="info-title">Información recopilada de tu dispositivo</h2>
+                    </div>
+                </div>
+                <div id="device-info" class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Dirección IP pública</span> <span id="ip" class="loading">Detectando...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">User Agent</span> <span id="user-agent"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Sistema operativo</span> <span id="os" class="loading">Detectando...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Navegador</span> <span id="browser" class="loading">Detectando...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Resolución de pantalla</span> <span id="screen-res"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Tipo de dispositivo</span> <span id="device-type" class="loading">Detectando...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Idiomas del navegador</span> <span id="languages"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Zona horaria</span> <span id="timezone"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Cookies habilitadas</span> <span id="cookies"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Ubicación aproximada</span> <span id="location" class="loading">Cargando...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Proveedor de Internet (ISP)</span> <span id="isp" class="loading">Cargando...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Plataforma</span> <span id="platform"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Modelo del dispositivo</span> <span id="device-model" class="loading">Detectando...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Densidad de píxeles</span> <span id="pixel-ratio"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Profundidad de color</span> <span id="color-depth"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Orientación de pantalla</span> <span id="orientation"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Estado de red</span> <span id="online-status"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Fecha y hora local</span> <span id="local-time"></span>
+                    </div>
+                </div>
 
-        <div id="more-info" class="hidden">
-            <div class="info-item">
-                <span class="info-label">Arquitectura CPU:</span> <span id="cpu-arch" class="loading">Detectando...</span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Núcleos de CPU:</span> <span id="cpu-cores" class="loading">Detectando...</span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Memoria RAM:</span> <span id="device-memory" class="loading">Detectando...</span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Conexión:</span> <span id="connection" class="loading">Detectando...</span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">WebGL Renderer:</span> <span id="webgl" class="loading">Detectando...</span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Batería:</span> <span id="battery" class="loading">Detectando...</span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Touch Points:</span> <span id="touch-points" class="loading">Detectando...</span>
-            </div>
-        </div>
+                <button id="show-more" type="button" aria-controls="more-info" aria-expanded="false">Mostrar más detalles técnicos</button>
+
+                <div id="more-info" class="info-grid hidden">
+                    <div class="info-item">
+                        <span class="info-label">Arquitectura CPU</span> <span id="cpu-arch" class="loading">Detectando...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Núcleos de CPU</span> <span id="cpu-cores" class="loading">Detectando...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Memoria RAM</span> <span id="device-memory" class="loading">Detectando...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Conexión</span> <span id="connection" class="loading">Detectando...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">WebGL Renderer</span> <span id="webgl" class="loading">Detectando...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Batería</span> <span id="battery" class="loading">Detectando...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Touch Points</span> <span id="touch-points" class="loading">Detectando...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Proveedor gráfico WebGL</span> <span id="webgl-vendor" class="loading">Detectando...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Almacenamiento del sitio</span> <span id="storage" class="loading">Detectando...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Ubicación precisa</span> <span id="precise-location">Pendiente de permiso</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>CLICK ON INFORMATION DANGER</p>
+            <p>Conoce tus datos. Protege tu privacidad.</p>
+        </footer>
     </div>
 
     <script>
-        // Función para manejar errores de forma consistente
+        function setValue(elementId, value, fallback = 'No disponible') {
+            const element = document.getElementById(elementId);
+            if (!element) return fallback;
+
+            const hasValue = value !== null && value !== undefined && String(value).trim() !== '';
+            element.textContent = hasValue ? String(value) : fallback;
+            element.classList.remove('loading', 'error');
+            if (!hasValue) element.classList.add('error');
+            return element.textContent;
+        }
+
         function handleError(elementId, errorMessage = 'No disponible') {
             const element = document.getElementById(elementId);
             if (element) {
                 element.textContent = errorMessage;
                 element.classList.remove('loading');
+                element.classList.add('error');
             }
             return errorMessage;
         }
 
-        // Función para detectar el sistema operativo de manera más precisa
-        function detectOS() {
-            const userAgent = window.navigator.userAgent;
-            const platform = window.navigator.platform || '';
-            const userAgentData = navigator.userAgentData;
-            
-            // Usar User-Agent Client Hints API si está disponible (más preciso)
-            if (userAgentData && userAgentData.platform) {
-                const platformName = userAgentData.platform.toLowerCase();
-                if (platformName.includes('windows')) return 'Windows';
-                if (platformName.includes('macos')) return 'macOS';
-                if (platformName.includes('linux')) return 'Linux';
-                if (platformName.includes('android')) return 'Android';
+        let highEntropyPromise;
+
+        function getHighEntropyData() {
+            if (!navigator.userAgentData?.getHighEntropyValues) return Promise.resolve(null);
+            if (!highEntropyPromise) {
+                highEntropyPromise = navigator.userAgentData.getHighEntropyValues([
+                    'architecture',
+                    'bitness',
+                    'model',
+                    'platform',
+                    'platformVersion',
+                    'fullVersionList',
+                    'uaFullVersion'
+                ]).catch(() => null);
             }
-            
-            // Detección mejorada basada en User Agent
-            if (/Windows NT 10/i.test(userAgent)) return 'Windows 10/11';
-            if (/Windows NT 6.3/i.test(userAgent)) return 'Windows 8.1';
-            if (/Windows NT 6.2/i.test(userAgent)) return 'Windows 8';
-            if (/Windows NT 6.1/i.test(userAgent)) return 'Windows 7';
-            if (/Windows/i.test(userAgent)) return 'Windows';
-            
-            if (/iPhone/i.test(userAgent)) return 'iOS (iPhone)';
-            if (/iPad/i.test(userAgent)) return 'iOS (iPad)';
-            if (/iPod/i.test(userAgent)) return 'iOS (iPod)';
-            
+            return highEntropyPromise;
+        }
+
+        function detectBrowserFromBrands(brands) {
+            if (!Array.isArray(brands)) return '';
+
+            const knownBrowsers = [
+                { pattern: /Opera/i, name: 'Opera' },
+                { pattern: /Edge/i, name: 'Edge' },
+                { pattern: /Samsung Internet/i, name: 'Samsung Internet' },
+                { pattern: /Yandex/i, name: 'Yandex Browser' },
+                { pattern: /Google Chrome|Chrome/i, name: 'Chrome' },
+                { pattern: /Chromium/i, name: 'Chromium' }
+            ];
+
+            for (const browser of knownBrowsers) {
+                const match = brands.find(brand => browser.pattern.test(brand.brand));
+                if (match) return `${browser.name} ${match.version || ''}`.trim();
+            }
+            return '';
+        }
+
+        function detectOS() {
+            const userAgent = navigator.userAgent;
+            const platform = navigator.platform || '';
+            const appleMobile = /iPhone|iPad|iPod/i.test(userAgent) ||
+                (/Macintosh/i.test(userAgent) && navigator.maxTouchPoints > 1);
+
+            if (/Windows NT/i.test(userAgent)) {
+                const versions = {
+                    '10.0': 'Windows 10/11',
+                    '6.3': 'Windows 8.1',
+                    '6.2': 'Windows 8',
+                    '6.1': 'Windows 7'
+                };
+                const match = userAgent.match(/Windows NT ([\d.]+)/i);
+                return versions[match?.[1]] || 'Windows';
+            }
+
+            if (appleMobile) {
+                const match = userAgent.match(/OS ([\d_]+)/i);
+                const version = match ? ` ${match[1].replace(/_/g, '.')}` : '';
+                return `${/iPad|Macintosh/i.test(userAgent) ? 'iPadOS' : 'iOS'}${version}`;
+            }
+
             if (/Android/i.test(userAgent)) {
-                const match = userAgent.match(/Android ([0-9.]+)/);
+                const match = userAgent.match(/Android ([\d.]+)/i);
                 return match ? `Android ${match[1]}` : 'Android';
             }
-            
-            if (/Mac OS X/i.test(userAgent)) {
-                const match = userAgent.match(/Mac OS X ([0-9_]+)/);
-                if (match) {
-                    const version = match[1].replace(/_/g, '.');
-                    return `macOS ${version}`;
-                }
-                return 'macOS';
-            }
-            
+
             if (/CrOS/i.test(userAgent)) return 'Chrome OS';
-            if (/Linux/i.test(userAgent) || /X11/i.test(platform)) return 'Linux';
+
+            if (/Mac OS X/i.test(userAgent)) {
+                const match = userAgent.match(/Mac OS X ([\d_]+)/i);
+                return match ? `macOS ${match[1].replace(/_/g, '.')}` : 'macOS';
+            }
+
+            const platformName = navigator.userAgentData?.platform?.toLowerCase();
+            if (platformName?.includes('windows')) return 'Windows';
+            if (platformName?.includes('macos')) return 'macOS';
+            if (platformName?.includes('android')) return 'Android';
+            if (/Linux/i.test(userAgent) || /Linux|X11/i.test(platform)) return 'Linux';
             if (/FreeBSD/i.test(userAgent)) return 'FreeBSD';
-            
-            return 'Sistema operativo desconocido';
+            return 'Sistema operativo no identificado';
         }
 
-        // Función para detectar el navegador de manera más precisa
         function detectBrowser() {
             const userAgent = navigator.userAgent;
-            const userAgentData = navigator.userAgentData;
-            
-            // Usar User-Agent Client Hints API si está disponible
-            if (userAgentData && userAgentData.brands) {
-                for (const brand of userAgentData.brands) {
-                    if (brand.brand.includes('Opera')) return `Opera ${brand.version || ''}`;
-                    if (brand.brand.includes('Edge')) return `Edge ${brand.version || ''}`;
-                    if (brand.brand.includes('Chrome')) return `Chrome ${brand.version || ''}`;
-                }
+            const clientHintBrowser = detectBrowserFromBrands(navigator.userAgentData?.brands);
+            if (clientHintBrowser) return clientHintBrowser;
+
+            const knownBrowsers = [
+                { name: 'Edge', pattern: /(?:Edg|EdgA|EdgiOS|Edge)\/([\d.]+)/ },
+                { name: 'Opera', pattern: /(?:OPR|Opera)\/([\d.]+)/ },
+                { name: 'Samsung Internet', pattern: /SamsungBrowser\/([\d.]+)/ },
+                { name: 'UC Browser', pattern: /(?:UCBrowser|UCWEB)\/([\d.]+)/ },
+                { name: 'Yandex Browser', pattern: /YaBrowser\/([\d.]+)/ },
+                { name: 'Firefox', pattern: /(?:Firefox|FxiOS)\/([\d.]+)/ },
+                { name: 'Chromium', pattern: /Chromium\/([\d.]+)/ },
+                { name: 'Chrome', pattern: /(?:Chrome|CriOS)\/([\d.]+)/ },
+                { name: 'Safari', pattern: /Version\/([\d.]+).*Safari/ }
+            ];
+
+            for (const browser of knownBrowsers) {
+                const match = userAgent.match(browser.pattern);
+                if (match) return `${browser.name} ${match[1] || ''}`.trim();
             }
-            
-            // Detección mejorada basada en User Agent
-            // Orden específico es crucial para evitar falsos positivos
-            if (userAgent.includes('Opera') || userAgent.includes('OPR/')) {
-                const match = userAgent.match(/(?:Opera|OPR\/)([0-9.]+)/);
-                return match ? `Opera ${match[1]}` : 'Opera';
+
+            if (/MSIE|Trident/i.test(userAgent)) {
+                const match = userAgent.match(/(?:MSIE |rv:)([\d.]+)/i);
+                return `Internet Explorer ${match?.[1] || ''}`.trim();
             }
-            
-            if (userAgent.includes('Edg/')) {
-                const match = userAgent.match(/Edg\/([0-9.]+)/);
-                return match ? `Edge ${match[1]}` : 'Edge';
-            }
-            
-            if (userAgent.includes('Edge/')) {
-                const match = userAgent.match(/Edge\/([0-9.]+)/);
-                return match ? `Edge Legacy ${match[1]}` : 'Edge Legacy';
-            }
-            
-            if (userAgent.includes('Chrome/') && !userAgent.includes('Chromium')) {
-                const match = userAgent.match(/Chrome\/([0-9.]+)/);
-                return match ? `Chrome ${match[1]}` : 'Chrome';
-            }
-            
-            if (userAgent.includes('Firefox/')) {
-                const match = userAgent.match(/Firefox\/([0-9.]+)/);
-                return match ? `Firefox ${match[1]}` : 'Firefox';
-            }
-            
-            if (userAgent.includes('Safari/') && !userAgent.includes('Chrome')) {
-                const match = userAgent.match(/Version\/([0-9.]+).*Safari/);
-                return match ? `Safari ${match[1]}` : 'Safari';
-            }
-            
-            if (userAgent.includes('MSIE')) {
-                const match = userAgent.match(/MSIE ([0-9.]+)/);
-                return match ? `Internet Explorer ${match[1]}` : 'Internet Explorer';
-            }
-            
-            if (userAgent.includes('Trident/')) {
-                const match = userAgent.match(/rv:([0-9.]+)/);
-                return match ? `Internet Explorer ${match[1]}` : 'Internet Explorer 11';
-            }
-            
-            if (userAgent.includes('Samsung')) return 'Samsung Internet';
-            if (userAgent.includes('UCBrowser')) return 'UC Browser';
-            if (userAgent.includes('YaBrowser')) return 'Yandex Browser';
-            
-            return 'Navegador desconocido';
+            return 'Navegador no identificado';
         }
 
-        // Función para detectar tipo de dispositivo
         function detectDeviceType() {
             const userAgent = navigator.userAgent;
-            
-            // Detección mejorada de dispositivos
-            if (/iPad/i.test(userAgent)) return 'iPad';
+
+            if (/Windows Phone/i.test(userAgent)) return 'Windows Phone';
+            if (/iPad/i.test(userAgent) || (/Macintosh/i.test(userAgent) && navigator.maxTouchPoints > 1)) return 'iPad';
             if (/iPhone/i.test(userAgent)) return 'iPhone';
             if (/iPod/i.test(userAgent)) return 'iPod Touch';
-            if (/Android.*Tablet|Android.*Tab/i.test(userAgent)) return 'Tablet Android';
-            if (/Android/i.test(userAgent)) return 'Teléfono Android';
-            if (/Windows Phone/i.test(userAgent)) return 'Windows Phone';
+            if (/Kindle|Silk/i.test(userAgent)) return 'Kindle';
+            if (/Android/i.test(userAgent)) return /Mobile/i.test(userAgent) ? 'Teléfono Android' : 'Tablet Android';
             if (/BlackBerry|BB10/i.test(userAgent)) return 'BlackBerry';
             if (/webOS/i.test(userAgent)) return 'webOS';
-            if (/Kindle/i.test(userAgent)) return 'Kindle';
             if (/CrOS/i.test(userAgent)) return 'Chromebook';
-            
-            // Fallback usando touch y screen size
-            const isTouchDevice = navigator.maxTouchPoints > 0 || 'ontouchstart' in window;
-            const isSmallScreen = screen.width <= 768 || screen.height <= 768;
-            
-            if (isTouchDevice && isSmallScreen) return 'Dispositivo móvil';
-            if (isTouchDevice) return 'Dispositivo táctil';
-            
+
+            const isTouchDevice = navigator.maxTouchPoints > 0;
+            if (navigator.userAgentData?.mobile) return isTouchDevice ? 'Teléfono móvil' : 'Dispositivo móvil';
+            if (isTouchDevice && Math.min(screen.width, screen.height) <= 820) return 'Dispositivo móvil o tablet';
+            if (isTouchDevice) return 'Equipo con pantalla táctil';
             return 'Computadora de escritorio';
         }
 
-        // Función para detectar arquitectura de CPU
-        function detectCPUArchitecture() {
-            try {
-                // Método moderno (Chrome, Edge)
-                if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
-                    return navigator.userAgentData.getHighEntropyValues(['architecture'])
-                        .then(ua => ua.architecture || 'Desconocido')
-                        .catch(() => 'Desconocido');
-                }
-                
-                // Métodos alternativos
-                if (navigator.cpuClass) return navigator.cpuClass; // IE
-                if (navigator.oscpu) return navigator.oscpu; // Firefox
-                
-                // Detección basada en UserAgent
-                const userAgent = navigator.userAgent;
-                if (/Win64|x64|WOW64|x86_64|amd64|ARM64/i.test(userAgent)) return '64-bit';
-                if (/Win32|WOW32|i686|x86|i386|ARM/i.test(userAgent)) return '32-bit';
-                
-                return 'Desconocido';
-            } catch (e) {
-                return 'Desconocido';
+        async function refineClientHints() {
+            const data = await getHighEntropyData();
+            if (!data) {
+                setValue('device-model', 'No informado por este navegador');
+                return;
+            }
+
+            setValue('platform', data.platform || navigator.userAgentData?.platform || navigator.platform);
+            setValue('device-model', data.model || 'No informado por el navegador');
+
+            const browser = detectBrowserFromBrands(data.fullVersionList);
+            if (browser) setValue('browser', browser);
+
+            const platformVersion = data.platformVersion;
+            if (data.platform === 'Windows' && platformVersion) {
+                const major = Number.parseInt(platformVersion.split('.')[0], 10);
+                if (major >= 13) setValue('os', 'Windows 11');
+                else if (major >= 1) setValue('os', 'Windows 10');
+            } else if (data.platform === 'Android' && platformVersion) {
+                setValue('os', `Android ${platformVersion}`);
+            } else if (data.platform === 'macOS' && platformVersion && !/^0[.0]*$/.test(platformVersion)) {
+                setValue('os', `macOS ${platformVersion}`);
             }
         }
 
-        // Función para detectar información de conexión
+        async function detectCPUArchitecture() {
+            try {
+                const data = await getHighEntropyData();
+                if (data?.architecture) {
+                    let architecture = data.architecture;
+                    if (architecture === 'x86' && data.bitness === '64') architecture = 'x86_64';
+                    if (architecture === 'arm' && data.bitness === '64') architecture = 'ARM64';
+                    return `${architecture}${data.bitness ? ` · ${data.bitness} bits` : ''}`;
+                }
+
+                if (navigator.cpuClass) return navigator.cpuClass;
+                if (navigator.oscpu) return navigator.oscpu;
+
+                const userAgent = navigator.userAgent;
+                if (/Win64|x64|WOW64|x86_64|amd64|ARM64/i.test(userAgent)) return '64 bits (según User Agent)';
+                if (/Win32|WOW32|i686|x86|i386|ARM/i.test(userAgent)) return '32 bits (según User Agent)';
+                return 'No informado por este navegador';
+            } catch {
+                return 'No se pudo detectar';
+            }
+        }
+
         function detectConnectionInfo() {
             try {
-                if (navigator.connection) {
-                    const conn = navigator.connection;
-                    let info = '';
-                    
-                    if (conn.effectiveType) info += `Tipo: ${conn.effectiveType}`;
-                    if (conn.downlink) info += `, Velocidad: ~${conn.downlink} Mbps`;
-                    if (conn.rtt) info += `, Latencia: ${conn.rtt} ms`;
-                    if (conn.saveData) info += `, Modo ahorro: ${conn.saveData ? 'Sí' : 'No'}`;
-                    
-                    return info || 'Desconocido';
-                }
-                return 'Desconocido (API no soportada)';
-            } catch (e) {
-                return 'Desconocido';
+                const connection = navigator.connection;
+                if (!connection) return 'API no disponible en este navegador';
+
+                const details = [];
+                if (connection.type) details.push(`Red: ${connection.type}`);
+                if (connection.effectiveType) details.push(`Calidad estimada: ${connection.effectiveType}`);
+                if (Number.isFinite(connection.downlink)) details.push(`Descarga: ~${connection.downlink} Mbps`);
+                if (Number.isFinite(connection.rtt)) details.push(`Latencia: ${connection.rtt} ms`);
+                if (typeof connection.saveData === 'boolean') details.push(`Ahorro de datos: ${connection.saveData ? 'Sí' : 'No'}`);
+                return details.join(' · ') || 'Información limitada por el navegador';
+            } catch {
+                return 'No se pudo detectar';
             }
         }
 
-        // Función MEJORADA y CORREGIDA para detectar información de batería
         async function detectBatteryInfo() {
-            const batteryElement = document.getElementById('battery');
-            
+            if (typeof navigator.getBattery !== 'function') {
+                setValue('battery', 'API no disponible en este navegador');
+                return;
+            }
+
+            let timeoutId;
             try {
-                if (typeof navigator.getBattery === 'function') {
-                    const batteryPromise = navigator.getBattery();
-                    const timeoutPromise = new Promise((_, reject) => 
-                        setTimeout(() => reject(new Error('Timeout')), 2000));
-                    
-                    const battery = await Promise.race([batteryPromise, timeoutPromise]);
-                    
-                    const formatBatteryInfo = (b) => {
-                        let info = `Nivel: ${Math.round(b.level * 100)}% | `;
-                        info += `Cargando: ${b.charging ? 'Sí' : 'No'}`;
-                        
-                        if (b.charging && b.chargingTime !== Infinity) {
-                            const hours = Math.floor(b.chargingTime / 3600);
-                            const mins = Math.floor((b.chargingTime % 3600) / 60);
-                            info += ` | Tiempo carga: ${hours}h ${mins}m`;
-                        }
-                        
-                        if (!b.charging && b.dischargingTime !== Infinity) {
-                            const hours = Math.floor(b.dischargingTime / 3600);
-                            const mins = Math.floor((b.dischargingTime % 3600) / 60);
-                            info += ` | Autonomía: ${hours}h ${mins}m`;
-                        }
-                        
-                        return info;
-                    };
-                    
-                    batteryElement.textContent = formatBatteryInfo(battery);
-                    batteryElement.classList.remove('loading');
-                    
-                    // Listeners para actualizaciones en tiempo real
-                    battery.addEventListener('chargingchange', () => {
-                        batteryElement.textContent = formatBatteryInfo(battery);
-                    });
-                    
-                    battery.addEventListener('levelchange', () => {
-                        batteryElement.textContent = formatBatteryInfo(battery);
-                    });
-                    
-                    return;
-                }
-                
-                throw new Error('API no disponible');
-                
-            } catch (error) {
-                // Fallback para navegadores modernos
-                if (navigator.userAgentData && navigator.userAgentData.mobile) {
-                    batteryElement.textContent = "Información no disponible por políticas de privacidad";
-                } else {
-                    batteryElement.textContent = "API de batería no soportada en este navegador";
-                }
-                batteryElement.classList.remove('loading');
+                const timeout = new Promise((_, reject) => {
+                    timeoutId = setTimeout(() => reject(new Error('Tiempo de espera agotado')), 2500);
+                });
+                const battery = await Promise.race([navigator.getBattery(), timeout]);
+
+                const updateBattery = () => {
+                    const details = [
+                        `Nivel: ${Math.round(battery.level * 100)}%`,
+                        `Cargando: ${battery.charging ? 'Sí' : 'No'}`
+                    ];
+                    const remainingSeconds = battery.charging ? battery.chargingTime : battery.dischargingTime;
+                    if (Number.isFinite(remainingSeconds) && remainingSeconds > 0) {
+                        const hours = Math.floor(remainingSeconds / 3600);
+                        const minutes = Math.floor((remainingSeconds % 3600) / 60);
+                        details.push(`${battery.charging ? 'Carga completa en' : 'Autonomía'}: ${hours}h ${minutes}m`);
+                    }
+                    setValue('battery', details.join(' · '));
+                };
+
+                updateBattery();
+                battery.addEventListener('chargingchange', updateBattery);
+                battery.addEventListener('levelchange', updateBattery);
+                battery.addEventListener('chargingtimechange', updateBattery);
+                battery.addEventListener('dischargingtimechange', updateBattery);
+            } catch {
+                setValue('battery', 'Información no disponible en este dispositivo');
+            } finally {
+                clearTimeout(timeoutId);
             }
         }
 
-        // Función para detectar puntos táctiles
         function detectTouchPoints() {
-            try {
-                if (navigator.maxTouchPoints) {
-                    return `${navigator.maxTouchPoints} puntos`;
-                }
-                return 'Desconocido';
-            } catch (e) {
-                return 'Error al detectar';
-            }
+            if (!Number.isInteger(navigator.maxTouchPoints)) return 'No informado por este navegador';
+            return navigator.maxTouchPoints === 0
+                ? '0 puntos · Sin entrada táctil detectada'
+                : `${navigator.maxTouchPoints} punto${navigator.maxTouchPoints === 1 ? '' : 's'} simultáneo${navigator.maxTouchPoints === 1 ? '' : 's'}`;
         }
 
-        // Función para obtener la IP pública y ubicación con múltiples fallbacks
         async function fetchIPAndLocation() {
             const services = [
                 {
                     url: 'https://ipapi.co/json/',
-                    parser: (data) => ({
+                    parser: data => ({
                         ip: data.ip,
-                        location: `${data.city || 'Desconocido'}, ${data.region || 'Desconocido'}, ${data.country_name || 'Desconocido'}`,
-                        isp: data.org || 'Desconocido'
+                        location: [data.city, data.region, data.country_name].filter(Boolean).join(', ') || null,
+                        isp: data.org || null
                     })
                 },
                 {
-                    url: 'https://api.ipgeolocation.io/ipgeo?apiKey=free',
-                    parser: (data) => ({
+                    url: 'https://ipwho.is/',
+                    parser: data => data.success === false ? {} : {
                         ip: data.ip,
-                        location: `${data.city || 'Desconocido'}, ${data.state_prov || 'Desconocido'}, ${data.country_name || 'Desconocido'}`,
-                        isp: data.isp || 'Desconocido'
-                    })
+                        location: [data.city, data.region, data.country].filter(Boolean).join(', ') || null,
+                        isp: data.connection?.isp || data.connection?.org || null
+                    }
                 },
                 {
                     url: 'https://api.ipify.org?format=json',
-                    parser: (data) => ({
-                        ip: data.ip,
-                        location: null,
-                        isp: null
-                    })
+                    parser: data => ({ ip: data.ip, location: null, isp: null })
                 }
             ];
-            
+            const collected = { ip: null, location: null, isp: null };
+
             for (const service of services) {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 4500);
                 try {
-                    const controller = new AbortController();
-                    const timeoutId = setTimeout(() => controller.abort(), 5000);
-                    
                     const response = await fetch(service.url, {
                         signal: controller.signal,
-                        headers: {
-                            'Accept': 'application/json'
-                        }
+                        headers: { 'Accept': 'application/json' }
                     });
-                    
-                    clearTimeout(timeoutId);
-                    
-                    if (response.ok) {
-                        const data = await response.json();
-                        const parsed = service.parser(data);
-                        
-                        if (parsed.ip) {
-                            document.getElementById('ip').textContent = parsed.ip;
-                            document.getElementById('ip').classList.remove('loading');
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+                    const parsed = service.parser(await response.json());
+                    for (const field of Object.keys(collected)) {
+                        if (!collected[field] && parsed[field]) {
+                            collected[field] = parsed[field];
+                            setValue(field, parsed[field]);
                         }
-                        
-                        if (parsed.location) {
-                            document.getElementById('location').textContent = parsed.location;
-                            document.getElementById('location').classList.remove('loading');
-                        }
-                        
-                        if (parsed.isp) {
-                            document.getElementById('isp').textContent = parsed.isp;
-                            document.getElementById('isp').classList.remove('loading');
-                        }
-                        
-                        return; // Éxito, salir del bucle
                     }
-                } catch (error) {
-                    // Continuar con el siguiente servicio
-                    console.log(`Servicio ${service.url} falló:`, error.message);
+                    if (Object.values(collected).every(Boolean)) return;
+                } catch {
+                    // El siguiente servicio intentará completar los datos que falten.
+                } finally {
+                    clearTimeout(timeoutId);
                 }
             }
-            
-            // Si todos los servicios fallan
-            handleError('ip', 'No se pudo obtener (Servicios no disponibles)');
-            handleError('location', 'No se pudo obtener (Servicios no disponibles)');
-            handleError('isp', 'No se pudo obtener (Servicios no disponibles)');
+
+            if (!collected.ip) handleError('ip', 'No se pudo obtener · Servicios no disponibles');
+            if (!collected.location) handleError('location', 'Ubicación aproximada no disponible');
+            if (!collected.isp) handleError('isp', 'Proveedor no disponible');
         }
 
-        // Función para obtener información de WebGL
         function getWebGLInfo() {
             try {
                 const canvas = document.createElement('canvas');
                 const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-                
-                if (!gl) {
-                    return 'WebGL no soportado';
-                }
-                
+                if (!gl) return { renderer: 'WebGL no soportado', vendor: 'WebGL no soportado' };
+
                 const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
-                if (debugInfo) {
-                    const renderer = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
-                    return renderer || 'Desconocido';
-                }
-                
-                return 'Información limitada';
-            } catch (e) {
-                return 'Error al detectar';
+                const renderer = debugInfo
+                    ? gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL)
+                    : gl.getParameter(gl.RENDERER);
+                const vendor = debugInfo
+                    ? gl.getParameter(debugInfo.UNMASKED_VENDOR_WEBGL)
+                    : gl.getParameter(gl.VENDOR);
+                gl.getExtension('WEBGL_lose_context')?.loseContext();
+                return {
+                    renderer: renderer || 'Información limitada por el navegador',
+                    vendor: vendor || 'Información limitada por el navegador'
+                };
+            } catch {
+                return { renderer: 'No se pudo detectar', vendor: 'No se pudo detectar' };
             }
         }
 
-        
-        // Mostrar información básica inmediatamente disponible
-        document.getElementById('user-agent').textContent = navigator.userAgent || 'No disponible';
-        document.getElementById('os').textContent = detectOS();
-        document.getElementById('os').classList.remove('loading');
-        document.getElementById('browser').textContent = detectBrowser();
-        document.getElementById('browser').classList.remove('loading');
-        document.getElementById('device-type').textContent = detectDeviceType();
-        document.getElementById('device-type').classList.remove('loading');
-        document.getElementById('screen-res').textContent = `${screen.width} × ${screen.height} (${window.innerWidth} × ${window.innerHeight} visible)`;
-        document.getElementById('languages').textContent = navigator.languages ? navigator.languages.join(', ') : navigator.language || 'Desconocido';
-        document.getElementById('timezone').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Desconocido';
-        document.getElementById('cookies').textContent = navigator.cookieEnabled ? 'Sí' : 'No';
+        function formatBytes(bytes) {
+            if (!Number.isFinite(bytes) || bytes < 0) return null;
+            if (bytes === 0) return '0 MB';
+            const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+            const index = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+            const value = bytes / (1024 ** index);
+            return `${value.toFixed(index > 2 ? 1 : 0)} ${units[index]}`;
+        }
 
-        // Obtener información que requiere APIs asíncronas
+        async function getStorageInfo() {
+            if (!navigator.storage?.estimate) return 'API no disponible en este navegador';
+            try {
+                const { usage, quota } = await navigator.storage.estimate();
+                const formattedUsage = formatBytes(usage);
+                const formattedQuota = formatBytes(quota);
+                if (!formattedUsage || !formattedQuota) return 'Estimación no disponible';
+                return `Uso del sitio: ${formattedUsage} · Cuota asignada: ${formattedQuota}`;
+            } catch {
+                return 'No se pudo estimar';
+            }
+        }
+
+        function requestPreciseLocation() {
+            if (!navigator.geolocation) {
+                setValue('precise-location', 'Geolocalización no soportada');
+                return Promise.resolve();
+            }
+
+            const element = document.getElementById('precise-location');
+            element.textContent = 'Solicitando permiso...';
+            element.classList.add('loading');
+
+            return new Promise(resolve => {
+                navigator.geolocation.getCurrentPosition(
+                    position => {
+                        const { latitude, longitude, accuracy } = position.coords;
+                        const precision = Number.isFinite(accuracy) ? ` · Precisión ±${Math.round(accuracy)} m` : '';
+                        setValue('precise-location', `${latitude.toFixed(4)}, ${longitude.toFixed(4)}${precision}`);
+                        resolve();
+                    },
+                    error => {
+                        const messages = {
+                            1: 'Permiso de ubicación denegado',
+                            2: 'Ubicación no disponible',
+                            3: 'Tiempo de espera agotado'
+                        };
+                        handleError('precise-location', messages[error.code] || 'No se pudo obtener la ubicación');
+                        resolve();
+                    },
+                    { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 }
+                );
+            });
+        }
+
+        
+        function updateDisplayInfo() {
+            setValue('screen-res', `${screen.width} × ${screen.height} px · Área visible: ${window.innerWidth} × ${window.innerHeight} px`);
+            setValue('pixel-ratio', `${window.devicePixelRatio || 1}×`);
+            setValue('color-depth', `${screen.colorDepth || 'No disponible'} bits por píxel`);
+
+            const orientation = screen.orientation?.type;
+            const orientationNames = {
+                'portrait-primary': 'Vertical',
+                'portrait-secondary': 'Vertical invertida',
+                'landscape-primary': 'Horizontal',
+                'landscape-secondary': 'Horizontal invertida'
+            };
+            setValue('orientation', orientationNames[orientation] || (window.innerWidth >= window.innerHeight ? 'Horizontal' : 'Vertical'));
+        }
+
+        function updateLocalTime() {
+            const now = new Date();
+            setValue('local-time', new Intl.DateTimeFormat('es-ES', {
+                dateStyle: 'full',
+                timeStyle: 'medium'
+            }).format(now));
+
+            const offset = -now.getTimezoneOffset();
+            const sign = offset >= 0 ? '+' : '−';
+            const absoluteOffset = Math.abs(offset);
+            const hours = String(Math.floor(absoluteOffset / 60)).padStart(2, '0');
+            const minutes = String(absoluteOffset % 60).padStart(2, '0');
+            const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Zona no identificada';
+            setValue('timezone', `${timeZone} · UTC${sign}${hours}:${minutes}`);
+        }
+
+        function updateOnlineStatus() {
+            const online = navigator.onLine;
+            setValue('online-status', online ? 'En línea' : 'Sin conexión');
+            document.getElementById('online-status').classList.toggle('success', online);
+            document.getElementById('online-status').classList.toggle('error', !online);
+        }
+
+        let technicalInfoLoaded = false;
+
+        setValue('user-agent', navigator.userAgent);
+        setValue('os', detectOS());
+        setValue('browser', detectBrowser());
+        setValue('device-type', detectDeviceType());
+        setValue('languages', navigator.languages?.length ? navigator.languages.join(', ') : navigator.language);
+        setValue('cookies', navigator.cookieEnabled ? 'Sí' : 'No');
+        setValue('platform', navigator.userAgentData?.platform || navigator.platform);
+        updateDisplayInfo();
+        updateLocalTime();
+        updateOnlineStatus();
+
+        window.addEventListener('resize', updateDisplayInfo);
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+        screen.orientation?.addEventListener('change', updateDisplayInfo);
+        navigator.connection?.addEventListener('change', () => {
+            if (technicalInfoLoaded) setValue('connection', detectConnectionInfo());
+        });
+        setInterval(updateLocalTime, 1000);
+
+        refineClientHints();
         fetchIPAndLocation();
 
-        // Mostrar más información técnica al hacer clic en el botón
-        document.getElementById('show-more').addEventListener('click', async function () {
+        async function loadTechnicalInfo() {
+            setValue('cpu-cores', navigator.hardwareConcurrency
+                ? `${navigator.hardwareConcurrency} núcleos lógicos`
+                : 'No informado por este navegador');
+
+            if (navigator.deviceMemory) {
+                setValue('device-memory', `${navigator.deviceMemory} GB aproximados`);
+            } else if (performance.memory) {
+                const totalMB = Math.round(performance.memory.totalJSHeapSize / 1024 / 1024);
+                const usedMB = Math.round(performance.memory.usedJSHeapSize / 1024 / 1024);
+                setValue('device-memory', `Memoria JS: ${usedMB} MB usados de ${totalMB} MB`);
+            } else {
+                setValue('device-memory', 'API no disponible en este navegador');
+            }
+
+            setValue('connection', detectConnectionInfo());
+            setValue('touch-points', detectTouchPoints());
+            const webGLInfo = getWebGLInfo();
+            setValue('webgl', webGLInfo.renderer);
+            setValue('webgl-vendor', webGLInfo.vendor);
+
+            await Promise.allSettled([
+                detectCPUArchitecture()
+                    .then(value => setValue('cpu-arch', value))
+                    .catch(() => handleError('cpu-arch', 'No se pudo detectar')),
+                detectBatteryInfo(),
+                getStorageInfo().then(value => setValue('storage', value)),
+                requestPreciseLocation()
+            ]);
+        }
+
+        document.getElementById('show-more').addEventListener('click', function () {
             const moreInfo = document.getElementById('more-info');
             const isHidden = moreInfo.classList.contains('hidden');
-            
+
             moreInfo.classList.toggle('hidden');
+            this.setAttribute('aria-expanded', String(isHidden));
             this.textContent = isHidden ? 'Ocultar detalles técnicos' : 'Mostrar más detalles técnicos';
-            
-            if (isHidden) {
-                // Solo cargamos esta información cuando se expande por primera vez
-                
-                // Arquitectura CPU
-                try {
-                    const cpuArch = await detectCPUArchitecture();
-                    document.getElementById('cpu-arch').textContent = cpuArch;
-                    document.getElementById('cpu-arch').classList.remove('loading');
-                } catch (e) {
-                    handleError('cpu-arch');
-                }
-                
-                // Núcleos de CPU
-                try {
-                    const cores = navigator.hardwareConcurrency || 'Desconocido';
-                    document.getElementById('cpu-cores').textContent = cores;
-                    document.getElementById('cpu-cores').classList.remove('loading');
-                } catch (e) {
-                    handleError('cpu-cores');
-                }
-                
-                // Memoria del dispositivo
-                try {
-                    if (navigator.deviceMemory) {
-                        document.getElementById('device-memory').textContent = `${navigator.deviceMemory} GB (aproximado)`;
-                    } else if (performance.memory) {
-                        // Chrome específico - información más detallada pero menos precisa
-                        const totalMB = Math.round(performance.memory.totalJSHeapSize / 1024 / 1024);
-                        const usedMB = Math.round(performance.memory.usedJSHeapSize / 1024 / 1024);
-                        document.getElementById('device-memory').textContent = `JS Heap: ${usedMB}MB / ${totalMB}MB`;
-                    } else {
-                        document.getElementById('device-memory').textContent = 'API no disponible en este navegador';
-                    }
-                    document.getElementById('device-memory').classList.remove('loading');
-                } catch (e) {
-                    handleError('device-memory', 'Error al detectar memoria');
-                }
-                
-                // Información de conexión
-                try {
-                    document.getElementById('connection').textContent = detectConnectionInfo();
-                    document.getElementById('connection').classList.remove('loading');
-                } catch (e) {
-                    handleError('connection');
-                }
-                
-                // Información de WebGL
-                try {
-                    document.getElementById('webgl').textContent = getWebGLInfo();
-                    document.getElementById('webgl').classList.remove('loading');
-                } catch (e) {
-                    handleError('webgl');
-                }
-                
-                // Información de batería
-                try {
-                    await detectBatteryInfo(); // Esta función ya maneja el elemento internamente
-                } catch (e) {
-                    handleError('battery', 'Error al obtener información de batería');
-                }
-                
-                // Puntos táctiles
-                try {
-                    document.getElementById('touch-points').textContent = detectTouchPoints();
-                    document.getElementById('touch-points').classList.remove('loading');
-                } catch (e) {
-                    handleError('touch-points');
-                }
+
+            if (isHidden && !technicalInfoLoaded) {
+                technicalInfoLoaded = true;
+                loadTechnicalInfo();
             }
         });
 
-        // Intentar obtener geolocalización precisa si el usuario lo permite
-        if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(
-                position => {
-                    const locationElement = document.getElementById('location');
-                    const currentText = locationElement.textContent;
-                    if (currentText.includes('Cargando')) {
-                        locationElement.textContent = `Coordenadas precisas: ${position.coords.latitude.toFixed(4)}, ${position.coords.longitude.toFixed(4)}`;
-                    } else {
-                        locationElement.textContent = `${currentText} | Precisa: ${position.coords.latitude.toFixed(4)}, ${position.coords.longitude.toFixed(4)}`;
-                    }
-                    
-                    if (position.coords.accuracy) {
-                        locationElement.textContent += ` (±${Math.round(position.coords.accuracy)}m)`;
-                    }
-                },
-                error => {
-                    // Manejar diferentes tipos de errores de geolocalización
-                    const locationElement = document.getElementById('location');
-                    let errorMessage = '';
-                    
-                    switch (error.code) {
-                        case error.PERMISSION_DENIED:
-                            errorMessage = 'Permisos de ubicación denegados';
-                            break;
-                        case error.POSITION_UNAVAILABLE:
-                            errorMessage = 'Ubicación no disponible';
-                            break;
-                        case error.TIMEOUT:
-                            errorMessage = 'Tiempo de espera agotado';
-                            break;
-                        default:
-                            errorMessage = 'Error desconocido de geolocalización';
-                            break;
-                    }
-                    
-                    // Solo actualizar si aún está cargando
-                    if (locationElement.textContent.includes('Cargando')) {
-                        locationElement.textContent = errorMessage;
-                    }
-                },
-                {
-                    enableHighAccuracy: true,
-                    timeout: 10000,
-                    maximumAge: 300000 // 5 minutos
-                }
-            );
-        } else {
-            // Navegador no soporta geolocalización
-            const locationElement = document.getElementById('location');
-            if (locationElement.textContent.includes('Cargando')) {
-                locationElement.textContent = 'Geolocalización no soportada';
-            }
-        }
-        
         // Protección contra visualización del código fuente
         (function() {
             // Deshabilitar clic derecho
